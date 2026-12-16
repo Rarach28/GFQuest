@@ -1,0 +1,107 @@
+{
+  "_comment": "DEMO quest. Copy to config/quest.json (git-ignored) and make it yours. Unlock date for this demo: 1.3.2020",
+
+  "lang": "en",
+  "password": "1.3.2020",
+  "photosDir": "demo/photos",
+
+  "public": {
+    "pageTitle": "For you 🎁",
+    "lockIcon": "🎁",
+    "lockTitle": "For you",
+    "lockText": "This gift is locked.<br>The key is a date only the two of us know.",
+    "lockHints": [
+      "That's not the date 🙈",
+      "Try again… you definitely know this one 😏",
+      "Hint: the day we officially became us ❤️"
+    ],
+    "storageKey": "gfquest-demo"
+  },
+
+  "greeting": "Hi love ❤️",
+  "intro": "I hid a little gift for you. To get it, you'll have to remember a few of our moments together. Every chapter unlocks a <b>letter</b> and most of them also a <b>piece of a secret code</b>. Once you have everything, you'll find out what the code is for.",
+  "introNote": "Sometimes you'll need to dig through the photo gallery or your memory – be patient and good luck 😘",
+
+  "code": ["1234", "5678", "9AB", "CDE"],
+  "word": "RELAX",
+  "reward": {
+    "icon": "🧖",
+    "finaleIcon": "🎁",
+    "label": "Gift voucher",
+    "title": "A spa day just for you",
+    "message": "<div style=\"text-align:center;font-size:17px;font-weight:600\">You made it – time to relax 💆</div>",
+    "showCode": true
+  },
+
+  "texts": {},
+
+  "chapters": [
+    {
+      "type": "dates", "icon": "💌", "title": "How it all began", "sub": "4 dates you should know",
+      "code": 0, "letters": ["L"],
+      "items": [
+        { "imgs": ["first-date"], "q": "When was our first date?", "a": "14.2.2020",
+          "hint": "Coffee, croissants and a very nervous me… on the most romantic day of the year.", "ok": "That's where it all started ❤️" },
+        { "imgs": ["concert"], "q": "When did we go to that concert together?", "a": "18.7.2020",
+          "hint": "Middle of summer 2020.", "ok": "Still humming that song 🎶" },
+        { "imgs": ["camping", "campfire"], "q": "When did we first go camping together?", "a": "21.8.2020",
+          "hint": "End of summer 2020, a month after the concert.", "ok": "Tent survived, so did we ⛺" },
+        { "imgs": ["snowman"], "q": "When did we build that snowman?", "a": "9.1.2021",
+          "hint": "The first snow of 2021.", "ok": "Best snowman ever ☃️" }
+      ]
+    },
+    {
+      "type": "match3", "icon": "🌻", "title": "The garden", "sub": "3 levels of matching – your favourite 😏",
+      "letters": ["X"], "doneText": "The garden is in full bloom 🌻",
+      "tiles": ["🍓", "🍋", "🍇", "🌸", "🍀"],
+      "levels": [
+        { "rows": 7, "cols": 7, "moves": 20, "goals": { "0": 18, "3": 18 } },
+        { "rows": 8, "cols": 7, "moves": 24, "goals": { "soil": true, "1": 25 },
+          "soil": [".......", ".......", ".......", ".......", ".......", "xxxxxxx", "xxxxxxx", "xxxxxxx"] },
+        { "rows": 8, "cols": 7, "moves": 28, "goals": { "soil": true, "2": 22, "0": 20 },
+          "soil": [".......", ".xx.xx.", "xxxxxxx", "xxxxxxx", ".xxxxx.", "..xxx..", "...x...", "......."] }
+      ]
+    },
+    {
+      "type": "map", "icon": "🗺️", "title": "Where was it?", "sub": "Find our places on the map",
+      "code": 1, "letters": ["R"], "center": [48.5, 8.0], "zoom": 4,
+      "items": [
+        { "imgs": ["eiffel"], "q": "Where did we take this one?", "ll": [48.8584, 2.2945], "r": 10,
+          "hint": "Croissants, a tower and a lot of stairs. France!", "ok": "Paris! 🗼" },
+        { "imgs": ["colosseum"], "q": "And this one?", "ll": [41.8902, 12.4922], "r": 10,
+          "hint": "Pasta, gelato and gladiators. Italy's capital.", "ok": "Rome! 🏛️" },
+        { "imgs": ["prague"], "q": "Where is this castle?", "ll": [50.0909, 14.4005], "r": 10,
+          "hint": "A city of a hundred spires, in the heart of Europe.", "ok": "Prague! 🏰" },
+        { "imgs": ["bigben"], "q": "Where were we when it rained all week?", "ll": [51.5007, -0.1246], "r": 10,
+          "hint": "Tea, umbrellas and a very famous clock.", "ok": "London! 🕰️" }
+      ]
+    },
+    {
+      "type": "timeline", "icon": "⏳", "title": "Timeline", "sub": "Put our moments in order",
+      "code": 2, "letters": ["A"],
+      "q": "Order these moments from the oldest to the newest",
+      "hint": "Breakfast was first. Paris is the newest. The hike was right after the beach.",
+      "items": [
+        { "id": "breakfast", "img": "breakfast", "label": "The best breakfast ever", "sub": "pancakes & strawberries" },
+        { "id": "picnic", "img": "picnic", "label": "Picnic in the park", "sub": "first warm day" },
+        { "id": "beach", "img": "beach", "label": "Beach holiday", "sub": "sunburn included" },
+        { "id": "summit", "img": "summit", "label": "Mountain hike", "sub": "we made it to the top" },
+        { "id": "roadtrip", "img": "roadtrip", "label": "Road trip", "sub": "wrong turn, best day" },
+        { "id": "paris", "img": "eiffel", "label": "Paris", "sub": "city of love" }
+      ],
+      "order": ["breakfast", "picnic", "beach", "summit", "roadtrip", "paris"],
+      "start": ["paris", "beach", "breakfast", "roadtrip", "picnic", "summit"]
+    },
+    {
+      "type": "pexeso", "icon": "🧠", "title": "Memory & maths", "sub": "A memory game and two counting riddles",
+      "code": 3, "letters": ["E"],
+      "pairs": ["first-date", "camping", "beach", "summit", "eiffel", "snowman", "roadtrip", "movie-night"],
+      "riddles": [
+        { "q": "How many days passed between our first date and the day we got together?", "a": 16,
+          "placeholder": "days", "hint": "From 14 Feb 2020 to 1 Mar 2020. 2020 was a leap year!", "ok": "16 days until I finally asked 😅" },
+        { "q": "How many days had we been together on our Paris trip (3 Oct 2022)?", "a": 946,
+          "placeholder": "days", "hint": "From 1 Mar 2020 to 3 Oct 2022. Two full years are 730 days.", "ok": "946 days and counting ❤️" }
+      ]
+    }
+  ]
+}

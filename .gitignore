@@ -1,0 +1,12 @@
+# --- Your private quest: never commit these ---
+/config/quest.json
+/config/*.local.json
+/photos/
+/dist/
+
+# --- misc ---
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.venv/
