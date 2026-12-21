@@ -2,8 +2,8 @@
 
 **Turn a gift into a little adventure.** GFQuest is a tiny, mobile‑first web game you make for someone you love.
 They unlock it with a date only the two of you know, then play through chapters built from *your* memories –
-guess dates from photos, pin places on a map, sort moments on a timeline, play a memory game and a match‑3 garden.
-Every chapter reveals a piece of a secret code and a letter; at the end the letters spell out what the gift is.
+guess dates from photos, pin places on a map, sort moments on a timeline, play a memory game, a match‑3 garden and a photo jigsaw.
+Every chapter reveals a piece of a secret code; at the end a Wordle (or an anagram of collected letters) reveals what the gift is.
 
 Use it to hand over a **voucher code**, reveal a **message or surprise**, or skip the reward and just enjoy
 **a fun series of games about the two of you**. Everything is configured in one JSON file and built into
@@ -18,8 +18,8 @@ Use it to hand over a **voucher code**, reveal a **message or surprise**, or ski
   <img src="docs/screenshots/1-lock.jpg" width="19%" alt="Lock screen">
   <img src="docs/screenshots/2-home.jpg" width="19%" alt="Chapters">
   <img src="docs/screenshots/3-dates.jpg" width="19%" alt="Guess the date">
-  <img src="docs/screenshots/4-garden.jpg" width="19%" alt="Match-3 garden">
-  <img src="docs/screenshots/7-reward.jpg" width="19%" alt="Reward">
+  <img src="docs/screenshots/8-puzzle.jpg" width="19%" alt="Photo puzzle">
+  <img src="docs/screenshots/9-wordle.jpg" width="19%" alt="Wordle finale">
 </p>
 
 ---
@@ -31,13 +31,15 @@ Use it to hand over a **voucher code**, reveal a **message or surprise**, or ski
 | `dates` | Swipes through photos and types the date it happened. Smart feedback (*"the year is right, the month isn't"*), hints after a few misses. |
 | `map` | Taps the map where a photo was taken. Gets *"cold / warmer / 12 km – try further north"* until it's within the radius. |
 | `timeline` | Drags photos into chronological order (drag & drop or arrows). Correct positions turn green. |
-| `pexeso` | A memory card game with your photos, followed by number riddles (*"how many days between…"*) with higher/lower hints. |
+| `pexeso` | A memory card game with your photos, followed by number riddles (*"how many days between…"*): higher/lower *by less than 10 / 50 / 100…*, a hot‑cold meter and a list of previous guesses. |
+| `puzzle` | Several photos cut into pieces and scattered over one board at once. Pieces of the same photo snap together; finished photos fly to their thumbnail. Help and shuffle buttons included. |
 | `match3` | A garden match‑3 game with levels, goals, rockets 🚀, bombs 💣, soil to water 🌱 and sound effects. Tiles can be emoji **or your own pictures** (your dog, your favourite drink…). |
 
 Plus:
 
 - 🔐 **Locked by a date** – everything except the lock screen is AES‑GCM encrypted in the page.
-- 🧩 **Secret code + letters** – each chapter reveals part of a code and a letter; the finale is an anagram that reveals the gift.
+- 🧩 **Secret code** – revealed piece by piece (whole parts, or e.g. 2‑2‑2‑2‑3‑3 characters per chapter), optionally kept **blurred until tapped** so nobody reads it over your shoulder.
+- 🟩 **Finale** – a **Wordle** (no accents needed – letters get their proper accents once they're in the right spot; one optional hint before the last try) or an **anagram** of letters collected in the chapters.
 - 🎁 **Flexible reward** – a voucher code, a message, or both, or nothing at all (just the games).
 - 📱 **Built for phones** – swipe carousels, big touch targets, haptics, confetti, sound effects.
 - 💾 **Progress is saved** in the browser; chapters unlock one by one (locked ones are blurred).
@@ -77,7 +79,11 @@ Everything lives in `config/quest.json`. Start from [`config/quest.example.json`
 | `public` | Lock screen (the only unencrypted part): `pageTitle`, `lockIcon`, `lockTitle`, `lockText`, `lockHints` (shown after wrong tries), `storageKey` (change it to reset everyone's progress). |
 | `greeting`, `intro`, `introNote` | Text on the chapter list screen (HTML allowed). |
 | `code` | Secret code split into parts, e.g. `["1234","5678"]`. Use `[]` for no code. |
-| `word` | Word revealed in the finale anagram. The chapters' `letters` must be exactly its letters. Use `""` to skip the anagram. |
+| `codeReveal` | Optional. How many characters of the code each chapter unlocks, in order, e.g. `[2,2,2,2,3,3]` (one number per chapter, adding up to the code length). Without it, chapters with `"code": n` unlock whole part `n`. |
+| `hideCode` | `true` = the code stays blurred (top bar and voucher) until tapped; each tap toggles it. |
+| `word` | The gift word for the finale. Use `""` to skip the finale game. |
+| `finalGame` | `"wordle"` (guess `word` in 6 tries) or `"anagram"` (default; the chapters' `letters` must be exactly the letters of `word`). |
+| `wordleHint` | Optional hint shown only before the last Wordle try. |
 | `reward` | Final screen: `icon`, `label`, `title`, `message` (HTML), `showCode`, `separator`, `finaleIcon`. |
 | `texts` | Override any UI string from [`src/i18n.js`](src/i18n.js), e.g. `{"check": "Try it!"}`. |
 | `chapters` | The list of chapters (played in this order, each unlocks the next). |
@@ -110,6 +116,9 @@ Photos are referenced **by file name without extension** – `"first-date"` → 
 // pexeso – memory game (8 pairs) + number riddles
 { "type": "pexeso", "pairs": ["p1","p2","p3","p4","p5","p6","p7","p8"],
   "riddles": [ { "q": "How many days…?", "a": 40, "placeholder": "days", "hint": "…", "ok": "…" } ] }
+
+// puzzle – photos cut into rows × cols pieces, all scattered on one board (photos are centre-cropped to squares)
+{ "type": "puzzle", "q": "The photos fell apart!", "hint": "…", "photos": ["p1","p2","p3","p4","p5"], "rows": 3, "cols": 3 }
 
 // match3 – garden game; 5 tiles (emoji or "img:photo-name"), goals per tile index or "soil"
 { "type": "match3", "tiles": ["🍓","🍋","img:my-dog","🌸","🍀"], "levels": [
@@ -145,8 +154,9 @@ Point your agent (Claude Code, Codex, Cursor, …) at this repo and say e.g. *"M
 ## 🇨🇿 Česky
 
 GFQuest je malá mobilní webová hra, kterou vyrobíš pro někoho blízkého: odemyká se datem, které znáte jen vy dva,
-a skrz kapitoly z vašich vzpomínek (hádání dat z fotek, mapa, časová osa, pexeso, zahradní match‑3) postupně
-odkrývá tajný kód a písmena. Na konci může být poukaz, zpráva, nebo jen zábava. UI umí česky – stačí `"lang": "cs"`.
+a skrz kapitoly z vašich vzpomínek (hádání dat z fotek, mapa, časová osa, pexeso, zahradní match‑3, skládání rozsypaných fotek)
+postupně odkrývá tajný kód – ten může zůstat rozmazaný, dokud na něj neklepneš. Ve finále se dárek hádá ve Wordle
+(nebo se skládá z písmen). Na konci může být poukaz, zpráva, nebo jen zábava. UI umí česky – stačí `"lang": "cs"`.
 
 ## License
 

@@ -42,8 +42,9 @@ Skip what is already answered.
   Split the code into as many parts as there are code chapters (usually 4) → `code`, `reward`.
 - 💌 Message / surprise only: the final message → `code: []`, `reward.message`.
 - 🎮 No reward, just the games → `code: []`, `word: ""`, short `reward` (e.g. "I love you").
-- Final word for the anagram (optional): e.g. `MASSAGE`, `SPA`, `PARIS`, `LOVE`. Its letters are spread over
-  the chapters (one or two per chapter, **scrambled order** so the header doesn't spell the word early).
+- Final word (optional): e.g. `RELAX`, `SPA`, `PARIS`, `LOVE`. Ask: **Wordle** (recommended, 5 letters, nothing is
+  revealed before the finale) or **anagram** (letters spread over the chapters, one or two each, **scrambled order**
+  so the header doesn't spell the word early).
 
 **Memories** – collect 10–20 items, each with as many of these as possible:
 - what happened, **exact date** (D.M.YYYY), **place** (city/landmark), **photo(s)**, a hint, a fun "correct!" line.
@@ -76,10 +77,15 @@ Skip what is already answered.
      Don't reveal dates in the labels. Hint = relative clues ("X was first, Y was the newest").
    - `pexeso`: exactly 8 photos for `pairs`; 1–3 `riddles` with integer answers – e.g. *days between two
      known dates*. **Compute these with code** (e.g. Python `datetime`), never by hand, and mention leap years in the hint.
+   - `puzzle`: 3–6 favourite photos, recognisable even in pieces; `rows`/`cols` 3×3 (2×2 is quick, 4×4 is hard on a phone).
+     Photos are centre-cropped to squares, so pick ones with the subject in the middle.
    - `match3`: 3 levels, increasing difficulty. Goals: tile index (0–4) → count, or `"soil": true`
      (water all `x` cells of `soil`). Typical: L1 20 moves / 2×18 tiles; L2 24 moves / soil + 25; L3 28 moves / heart‑shaped soil + 2 tile goals.
-3. Code parts: give `"code": n` to the chapters that reveal part `n` (0‑based, in order of play).
-   Letters across all chapters must be exactly the letters of `word` (the build checks this).
+3. Code: either give `"code": n` to the chapters that reveal part `n` (0‑based, in order of play), or set
+   `"codeReveal"` to how many characters each chapter unlocks (one number per chapter, summing to the code length –
+   e.g. a 14‑character code over 6 chapters → `[2,2,2,2,3,3]`). Ask whether the code should stay blurred until tapped (`"hideCode": true`).
+   Finale: `"finalGame": "wordle"` guesses `word` (5 letters work best, accents don't need typing, optional `wordleHint`
+   shown only before the last try), or `"anagram"`, where letters across all chapters must be exactly the letters of `word`.
 4. Write all texts in the chosen language and the user's tone. HTML (`<b>`, `<br>`) is allowed in
    `intro`, `introNote`, `lockText` and `reward.message`.
 

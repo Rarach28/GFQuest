@@ -21,7 +21,7 @@ except ImportError:
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ITER = 150_000
-TYPES = {"dates", "map", "timeline", "pexeso", "match3"}
+TYPES = {"dates", "map", "timeline", "pexeso", "match3", "puzzle"}
 IMG_EXT = (".jpg", ".jpeg", ".png", ".webp", ".svg")
 
 
@@ -52,10 +52,18 @@ def find_photo(photos_dir, key):
 def encode_photo(path, small=False):
     ext = os.path.splitext(path)[1].lower()
     if ext == ".svg":
-        return "data:image/svg+xml;base64," + base64.b64encode(open(path, "rb").read()).decode()
+        svg = open(path, "rb").read()
+        if small == "square":  # puzzle: fill a square, cropping the edges
+            svg = re.sub(rb'<svg([^>]*?)\swidth="[^"]*"', rb'<svg\1', svg, count=1)
+            svg = re.sub(rb'<svg([^>]*?)\sheight="[^"]*"', rb'<svg\1', svg, count=1)
+            svg = svg.replace(b"<svg", b'<svg width="800" height="800" preserveAspectRatio="xMidYMid slice"', 1)
+        return "data:image/svg+xml;base64," + base64.b64encode(svg).decode()
     im = ImageOps.exif_transpose(Image.open(path))
     has_alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
-    im.thumbnail((240, 240) if small else (1000, 1000))
+    if small == "square":  # puzzle photo: centre crop to a square
+        w, h = im.size; m = min(w, h)
+        im = im.crop(((w - m) // 2, (h - m) // 2, (w - m) // 2 + m, (h - m) // 2 + m))
+    im.thumbnail((240, 240) if small is True else (800, 800) if small == "square" else (1000, 1000))
     buf = io.BytesIO()
     if has_alpha:
         im.convert("RGBA").save(buf, "PNG", optimize=True)
@@ -117,6 +125,14 @@ def validate_and_collect(cfg):
             for r in c.get("riddles", []):
                 if not isinstance(r.get("a"), int):
                     fail(f'{w}: riddle answers must be whole numbers')
+        elif t == "puzzle":
+            if not c.get("photos"):
+                fail(f'{w}: "photos" is empty')
+            if len(c["photos"]) > 30:
+                fail(f'{w}: at most 30 photos')
+            for k in c["photos"]:
+                used["sq:" + k] = "square"   # square crop just for the puzzle
+            c.setdefault("rows", 3); c.setdefault("cols", 3)
         elif t == "match3":
             if len(c.get("tiles", [])) != 5:
                 fail(f'{w}: "tiles" must have exactly 5 entries (emoji or "img:photo-name")')
@@ -127,7 +143,17 @@ def validate_and_collect(cfg):
                 soil = L.get("soil")
                 if soil and (len(soil) != L["rows"] or any(len(r) != L["cols"] for r in soil)):
                     fail(f'{w}, level {i}: "soil" must be {L["rows"]} strings of {L["cols"]} characters')
-    if word:
+    reveal = cfg.get("codeReveal")
+    if reveal is not None:
+        if len(reveal) != len(chapters) or sum(reveal) != len("".join(codes)):
+            fail(f'"codeReveal" needs one number per chapter ({len(chapters)}) adding up to the code length ({len("".join(codes))})')
+    final = cfg.get("finalGame", "anagram")
+    if final not in ("anagram", "wordle"):
+        fail('"finalGame" must be "anagram" or "wordle"')
+    if final == "wordle":
+        if not word:
+            fail('"finalGame": "wordle" needs a "word"')
+    elif word:
         if Counter(all_letters) != Counter(word):
             fail(f'the chapters\' "letters" ({"".join(all_letters)}) must be exactly the letters of "word" ({word})')
     return used
@@ -153,7 +179,7 @@ def main():
     public = dict(cfg.get("public", {}))
     public["lang"] = cfg.get("lang", "en")
     secret = {k: v for k, v in cfg.items() if k not in ("password", "public", "photosDir", "lang", "$schema", "_comment")}
-    secret["img"] = {k: encode_photo(find_photo(photos_dir, k), small) for k, small in used.items()}
+    secret["img"] = {k: encode_photo(find_photo(photos_dir, k.removeprefix("sq:")), small) for k, small in used.items()}
 
     salt, iv = os.urandom(16), os.urandom(12)
     key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(password.encode())

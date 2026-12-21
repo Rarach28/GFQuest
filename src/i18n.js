@@ -3,6 +3,16 @@
 // Placeholders {0}, {1}, {2} are filled in by the engine.
 const I18N = {
   en: {
+    finaleSubWordle: "One last game: guess what your gift is",
+    tapShow: "👁 tap to show", tapHide: "🙈 tap to hide",
+    tapCodeShow: "Tap the code to show it", tapCodeHide: "Tap the code to hide it",
+    byLess: "by less than {0}", byMore: "by more than {0}",
+    heatFar: "🧊 far", heatNear: "close 🔥",
+    pzHint: "💡 Help me", pzShuffle: "🔀 Shuffle",
+    wordleQ: "Guess the {0}-letter word.<br>It tells you what your gift is.",
+    wordleKeys: ["QWERTYUIOP","ASDFGHJKL","⌫ZXCVBNM↵"],
+    wordleGo: "Enter", wordleShort: "Not enough letters", wordleHintLbl: "Hint:",
+    wordleLost: "Not this time – try again 😉", wordleAgain: "↺ Play again",
     unlock: "Unlock",
     needHttps: "Open this page over https://",
     fillDate: "Fill in the whole date 🙂",
@@ -71,6 +81,16 @@ const I18N = {
     copy: "📋 Copy code", copied: "✅ Copied", copyFail: "Write the code down 🙂",
   },
   cs: {
+    finaleSubWordle: "Poslední hra: uhádni, co je to za dárek",
+    tapShow: "👁 klepni pro zobrazení", tapHide: "🙈 klepni pro skrytí",
+    tapCodeShow: "Klepni na kód pro zobrazení", tapCodeHide: "Klepni na kód pro skrytí",
+    byLess: "o méně než {0}", byMore: "o víc než {0}",
+    heatFar: "🧊 daleko", heatNear: "blízko 🔥",
+    pzHint: "💡 Napovědět", pzShuffle: "🔀 Rozházet",
+    wordleQ: "Uhádni slovo o {0} písmenech.<br>Prozradí ti, co je to za dárek.",
+    wordleKeys: ["QWERTZUIOP","ASDFGHJKL","⌫YXCVBNM↵"],
+    wordleGo: "Hádat", wordleShort: "Málo písmen", wordleHintLbl: "Nápověda:",
+    wordleLost: "Tentokrát to nevyšlo, zkus to znovu 😉", wordleAgain: "↺ Hrát znovu",
     unlock: "Odemknout",
     needHttps: "Otevři stránku přes https://",
     fillDate: "Vyplň celé datum 🙂",

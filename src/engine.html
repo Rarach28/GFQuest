@@ -56,7 +56,14 @@ header{position:sticky;top:0;z-index:500;padding:10px 0 12px;background:linear-g
 .code{display:flex;gap:4px;align-items:center;justify-content:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:700}
 .seg{display:flex;gap:2px}
 .seg span{width:17px;height:28px;border-radius:7px;background:#ffffff1a;display:grid;place-items:center;transition:.4s}
-.seg.on span{background:#fff;color:var(--ink);animation:pop .5s both}
+.seg.on span,.seg span.on{background:#fff;color:var(--ink);animation:pop .5s both}
+.codebar.tog{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.codebar .eye{font-size:10.5px;opacity:.85;margin-left:8px;text-transform:none;letter-spacing:0}
+.codebar.blur .seg span.on,.codebar.blur .seg.on span{filter:blur(5px);transition:filter .25s}
+.voucher .full{transition:color .25s,text-shadow .25s}
+.voucher .full.tog{cursor:pointer}
+.voucher .full.blur{color:transparent;text-shadow:0 0 14px #3a2a33}
+.voucher .tap{font-size:12px;opacity:.9;margin-top:-2px}
 .seg.on span:nth-child(2){animation-delay:.08s}.seg.on span:nth-child(3){animation-delay:.16s}.seg.on span:nth-child(4){animation-delay:.24s}
 @keyframes pop{0%{transform:scale(.4) rotateY(90deg)}70%{transform:scale(1.15)}100%{transform:none}}
 .code .dash{opacity:.5;width:8px;text-align:center}
@@ -207,6 +214,49 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:3000}
 .fade{animation:fade .35s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .leaflet-container{font-family:Inter,sans-serif}
+/* ---------- number riddle: closeness meter ---------- */
+.heat{margin:6px 0 10px}
+.heat-bar{height:12px;border-radius:99px;background:#eee3da;overflow:hidden}
+.heat-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7fb8e6,#e9b949,#ff6b4a);background-size:300px 100%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.heat-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.heat-h{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;justify-content:center}
+.heat-h span{background:#f3e7dc;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
+
+/* ---------- chapter: photo puzzle ---------- */
+.pz-refs{display:flex;gap:8px;justify-content:center;margin:4px 0 10px}
+.pz-refs button{position:relative;width:54px;height:54px;border-radius:12px;padding:0;overflow:hidden;border:2px solid var(--line);background:#fff}
+.pz-refs img{width:100%;height:100%;object-fit:cover;display:block;opacity:.55;filter:grayscale(.4)}
+.pz-refs button.done{border-color:var(--good)}
+.pz-refs button.done img{opacity:1;filter:none}
+.pz-refs button.done::after{content:"✓";position:absolute;right:3px;bottom:0;font-weight:800;color:#fff;text-shadow:0 1px 3px #000a}
+.pz-board{position:relative;width:100%;border-radius:18px;background:repeating-linear-gradient(45deg,#f6ece4 0 14px,#f2e6dc 14px 28px);border:2px dashed #e4d3c6;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.pz{position:absolute;left:0;top:0;border-radius:4px;box-shadow:0 1px 0 #fff8 inset,0 2px 6px #0003;background-repeat:no-repeat;cursor:grab;will-change:transform}
+.pz.drag{box-shadow:0 10px 24px #0004;cursor:grabbing}
+.pz.snap{animation:pzsnap .35s}
+@keyframes pzsnap{50%{filter:brightness(1.25)}}
+.pz.done{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s .9s;box-shadow:none;border-radius:0}
+.pz-bar{display:flex;gap:8px;margin-top:10px}
+.pz-bar .btn{margin:0}
+
+/* ---------- final: wordle ---------- */
+.wd{display:grid;gap:6px;justify-content:center;margin:12px 0 6px}
+.wd .row{display:grid;grid-template-columns:repeat(5,52px);gap:6px}
+.wd .row.shake{animation:shake .4s}
+.wd .c{height:52px;border-radius:10px;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;font-size:24px;text-transform:uppercase}
+.wd .c.f{border-color:#b9a69a}
+.wd .c.g{background:var(--good);border-color:var(--good);color:#fff}
+.wd .c.y{background:#e9b949;border-color:#e9b949;color:#fff}
+.wd .c.x{background:#a89d97;border-color:#a89d97;color:#fff}
+.wd .c.flip{animation:wflip .45s both}
+@keyframes wflip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.kb{display:grid;gap:6px;margin-top:12px}
+.kb .kr{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1;max-width:36px;height:46px;border-radius:8px;background:#efe3d8;color:var(--ink);font-weight:700;font-size:15px;padding:0}
+.kb button.wide{max-width:64px;font-size:13px}
+.kb button.g{background:var(--good);color:#fff}
+.kb button.y{background:#e9b949;color:#fff}
+.kb button.x{background:#bfb4ae;color:#fff}
+
 </style>
 </head>
 <body>
@@ -226,7 +276,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:3000}
   <div class="wrap">
     <header>
       <div class="codebar">
-        <div class="lbl"><span id="codeLbl"></span><span id="cnt"></span></div>
+        <div class="lbl"><span><span id="codeLbl"></span><span class="eye" id="eye"></span></span><span id="cnt"></span></div>
         <div class="code" id="code"></div>
         <div class="letters" id="letters"></div>
       </div>
@@ -346,20 +396,40 @@ function start(){
 }
 
 /* ---------- header ---------- */
+// "hideCode": true keeps the code blurred until tapped; every tap toggles it.
+let codeHidden=true;
+function applyBlur(){
+  const on=!!D.hideCode && codeHidden, bar=$(".codebar");
+  if(bar){ bar.classList.toggle("blur",on); bar.classList.toggle("tog",!!D.hideCode); }
+  const eye=$("#eye"); if(eye) eye.textContent=D.hideCode&&(D.code||[]).length?(codeHidden?T("tapShow"):T("tapHide")):"";
+  document.querySelectorAll(".voucher .full").forEach(el=>{el.classList.toggle("blur",on);el.classList.toggle("tog",!!D.hideCode);});
+  document.querySelectorAll(".voucher .tap").forEach(el=>el.textContent=D.hideCode?(codeHidden?T("tapCodeShow"):T("tapCodeHide")):"");
+}
+document.addEventListener("click",e=>{ if(D&&D.hideCode&&(e.target.closest(".codebar")||e.target.closest(".voucher .full"))){ codeHidden=!codeHidden; applyBlur(); } });
 function renderHeader(){
   const code=$("#code"); code.innerHTML="";
   const codes=D.code||[], word=D.word||"";
   $("#codeLbl").textContent=codes.length?T("secretCode"):T("progress");
   code.classList.toggle("hidden",!codes.length);
+  // "codeReveal": [2,2,3,…] unlocks that many characters per chapter (in order of play);
+  // otherwise each chapter with "code": n unlocks the whole part n.
+  const shown=new Set(), flatLen=codes.join("").length;
+  if(Array.isArray(D.codeReveal)){ let pos=0;
+    D.chapters.forEach((ch,j)=>{ const n=D.codeReveal[j]||0; if(S.done[j]) for(let k=0;k<n;k++) shown.add(pos+k); pos+=n; });
+  } else { let pos=0;
+    codes.forEach((seg,i)=>{ if(D.chapters.some((ch,j)=>ch.code===i&&S.done[j])) for(let k=0;k<seg.length;k++) shown.add(pos+k); pos+=seg.length; });
+  }
+  let gi=0;
   codes.forEach((seg,i)=>{
     if(i) code.append(h(`<span class="dash">–</span>`));
-    const got=D.chapters.some((ch,j)=>ch.code===i&&S.done[j]);
-    const el=h(`<div class="seg ${got?"on":""}"></div>`);
-    [...seg].forEach(c=>el.append(h(`<span>${got?c:"·"}</span>`)));
+    const el=h(`<div class="seg"></div>`); let all=true;
+    [...seg].forEach(c=>{ const on=shown.has(gi++); if(!on) all=false; el.append(h(`<span class="${on?"on":""}">${on?c:"·"}</span>`)); });
+    if(all) el.classList.add("on");
     code.append(el);
   });
   $("#cnt").textContent=`${S.done.filter(Boolean).length} / ${D.chapters.length}`;
-  const L=$("#letters"); L.innerHTML=""; L.classList.toggle("hidden",!word);
+  applyBlur();
+  const L=$("#letters"); L.innerHTML=""; L.classList.toggle("hidden",!word||D.finalGame==="wordle");
   const got=[]; D.chapters.forEach((c,i)=>{ if(S.done[i]) got.push(...(c.letters||[])); });
   for(let i=0;i<word.length;i++) L.append(h(`<span class="${got[i]?"on":""}">${S.final?word[i]:(got[i]||"")}</span>`));
 }
@@ -374,7 +444,7 @@ function go(v){
   else if(v==="final") finalView(view);
   else { const i=+v; const c=D.chapters[i];
     if(S.done[i]) return rewardView(view,i,false);
-    ({dates:datesView,map:mapView,timeline:timelineView,pexeso:pexesoView,match3:match3View})[c.type](view,i); }
+    ({dates:datesView,map:mapView,timeline:timelineView,pexeso:pexesoView,match3:match3View,puzzle:puzzleView})[c.type](view,i); }
 }
 
 function home(view){
@@ -390,7 +460,7 @@ function home(view){
     view.append(b);
   });
   const f=h(`<button class="card chap fade ${allDone?"":"locked"} ${S.final?"done":""}" style="animation-delay:.3s">
-    <div class="num">${(D.reward&&D.reward.finaleIcon)||"🎁"}</div><div><h3>${T("finale")}</h3><p>${D.word?T("finaleSub"):T("finaleSubNoWord")}</p></div>
+    <div class="num">${(D.reward&&D.reward.finaleIcon)||"🎁"}</div><div><h3>${T("finale")}</h3><p>${!D.word?T("finaleSubNoWord"):D.finalGame==="wordle"?T("finaleSubWordle"):T("finaleSub")}</p></div>
     <div class="st">${S.final?"✅":allDone?"›":"🔒"}</div></button>`);
   f.onclick=()=>{ if(allDone) go("final"); else {f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");} };
   view.append(f);
@@ -442,6 +512,7 @@ function datesView(view,i){
   const dh=h(`<div class="date"></div>`); card.append(dh);
   const btn=h(`<button class="btn">${T("check")}</button>`); card.append(btn);
   const msg=h(`<div class="msg"></div>`); card.append(msg);
+  const heat=h(`<div class="heat hidden"><div class="heat-bar"><i></i></div><div class="heat-l"><span>${T("heatFar")}</span><span>${T("heatNear")}</span></div><div class="heat-h"></div></div>`); card.append(heat);
   const hb=h(`<button class="btn ghost">${T("hint")}</button>`); card.append(hb);
   const hint=h(`<div class="hint hidden">${q.hint}</div>`); card.append(hint);
   hb.onclick=()=>{hint.classList.remove("hidden");hb.classList.add("hidden");};
@@ -656,7 +727,12 @@ function numberQ(view,i,q){
     if(v===q.a){ msg.className="msg good"; msg.textContent=q.ok; btn.disabled=true; confetti(40); setTimeout(()=>nextStep(i),1300); }
     else{ fails++; inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");
       const d=Math.abs(v-q.a);
-      msg.className="msg bad"; msg.textContent=`${v<q.a?T("higher"):T("lower")} ${d<=2?T("near2"):d<=10?T("near10"):d<=50?T("near50"):""}`;
+      const lim=[3,5,10,25,50,100,250,500,1000].find(x=>d<x);
+      msg.className="msg bad"; msg.textContent=`${v<q.a?T("higher"):T("lower")} (${lim?T("byLess",lim):T("byMore",1000)})`;
+      // Closeness meter on a log scale, so it keeps moving on the last few steps too.
+      const close=Math.max(3,100-Math.min(100,Math.log10(d+1)/Math.log10(1001)*100));
+      heat.classList.remove("hidden"); $("i",heat).style.width=close+"%";
+      $(".heat-h",heat).prepend(h(`<span>${v} ${v<q.a?"⬆️":"⬇️"}</span>`));
       if(fails>=3) hint.classList.remove("hidden"),hb.classList.add("hidden"); }
   }
   btn.onclick=check;
@@ -942,16 +1018,117 @@ function match3View(view,i){
   drawGoals();
 }
 
+/* ---------- chapter: photo puzzle ---------- */
+// All photos are cut into pieces and scattered over one board. Pieces of the same photo stick together
+// when dropped next to their neighbour; a finished photo flies off to its thumbnail.
+function puzzleView(view,i){
+  const c=D.chapters[i], src=k=>D.img["sq:"+k]||D.img[k];
+  const n=c.photos.length, R=c.rows||3, C=c.cols||3;
+  let doneMask=S.step[i]|0;
+  topBar(view,i);
+  const head=h(`<div class="card fade" style="text-align:center;padding:14px 12px 6px"><div class="q" style="margin:0 0 10px">${c.q}</div></div>`);
+  const refs=h(`<div class="pz-refs"></div>`);
+  c.photos.forEach((k,p)=>{const b=h(`<button class="${doneMask&(1<<p)?"done":""}"><img src="${src(k)}" alt=""></button>`);
+    b.onclick=()=>lightbox(src(k)); refs.append(b);});
+  head.append(refs); view.append(head);
+  const board=h(`<div class="pz-board fade"></div>`);
+  view.append(board);
+  const bar=h(`<div class="pz-bar"><button class="btn ghost">${T("pzHint")}</button><button class="btn ghost">${T("pzShuffle")}</button></div>`);
+  view.append(bar);
+  if(c.hint) view.append(h(`<div class="hint" style="margin-top:12px">${c.hint}</div>`));
+
+  const W=board.clientWidth, P=Math.floor(Math.min(W/5.6, 76)), H=Math.round(Math.max(W*1.35, P*R*1.9));
+  board.style.height=H+"px";
+  const pieces=[]; let z=1;
+  for(let p=0;p<n;p++){ if(doneMask&(1<<p)) continue;
+    for(let r=0;r<R;r++) for(let q=0;q<C;q++){
+      const el=document.createElement("div"); el.className="pz";
+      Object.assign(el.style,{width:P+"px",height:P+"px",backgroundImage:`url(${src(c.photos[p])})`,
+        backgroundSize:`${C*P}px ${R*P}px`,backgroundPosition:`${-q*P}px ${-r*P}px`});
+      board.append(el);
+      const o={el,p,r,q,x:0,y:0}; o.g=[o]; pieces.push(o);
+    }
+  }
+  const put=o=>{o.el.style.transform=`translate(${o.x}px,${o.y}px)`;};
+  pieces.forEach(o=>{ o.x=Math.random()*(W-P); o.y=Math.random()*(H-P); o.el.style.zIndex=++z; put(o); });
+
+  function groupBox(g){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;g.forEach(o=>{x0=Math.min(x0,o.x);y0=Math.min(y0,o.y);x1=Math.max(x1,o.x+P);y1=Math.max(y1,o.y+P);});return{x0,y0,x1,y1};}
+  function moveGroup(g,dx,dy){g.forEach(o=>{o.x+=dx;o.y+=dy;put(o);});}
+  function clampGroup(g){const b=groupBox(g);let dx=0,dy=0;if(b.x0<0)dx=-b.x0;if(b.x1>W)dx=W-b.x1;if(b.y0<0)dy=-b.y0;if(b.y1>H)dy=H-b.y1;if(dx||dy)moveGroup(g,dx,dy);}
+  function merge(g,other){const all=g.concat(other);all.forEach(o=>o.g=all);return all;}
+  // Joins the dropped group to any matching neighbour piece within reach.
+  function snap(g){
+    let changed=true;
+    while(changed){ changed=false;
+      outer: for(const a of g){ for(const b of pieces){
+        if(b.fin||b.g===g||b.p!==a.p||Math.abs(a.r-b.r)+Math.abs(a.q-b.q)!==1) continue;
+        const ex=a.x+(b.q-a.q)*P, ey=a.y+(b.r-a.r)*P;
+        if(Math.hypot(b.x-ex,b.y-ey)<P*.3){
+          moveGroup(g,b.x-ex,b.y-ey); g=merge(g,b.g); changed=true;
+          const zTop=++z;
+          g.forEach(o=>{o.el.style.zIndex=zTop;o.el.classList.remove("snap");void o.el.offsetWidth;o.el.classList.add("snap");});
+          if(navigator.vibrate) navigator.vibrate(12);
+          break outer; }
+      } }
+    }
+    clampGroup(g);
+    if(g.length===R*C) finish(g);
+  }
+  function finish(g){
+    const p=g[0].p; g.forEach(o=>{o.fin=true;o.el.classList.add("done");});
+    const cx=(W-C*P)/2, cy=(H-R*P)/2;
+    g.forEach(o=>{o.x=cx+o.q*P;o.y=cy+o.r*P;o.el.style.zIndex=9999;put(o);});
+    setTimeout(()=>g.forEach(o=>o.el.style.opacity=0),100);
+    setTimeout(()=>g.forEach(o=>o.el.remove()),1700);
+    doneMask|=1<<p; S.step[i]=doneMask; save();
+    refs.children[p].classList.add("done");
+    confetti(60);
+    if(c.photos.every((_,k)=>doneMask&(1<<k))) setTimeout(()=>complete(i),1800);
+  }
+
+  let drag=null;
+  board.addEventListener("pointerdown",e=>{
+    const el=e.target.closest(".pz"); if(!el) return;
+    const o=pieces.find(x=>x.el===el); if(!o||o.fin) return;
+    e.preventDefault();
+    const zTop=++z; o.g.forEach(x=>{x.el.style.zIndex=zTop;x.el.classList.add("drag");});
+    drag={g:o.g,lx:e.clientX,ly:e.clientY,id:e.pointerId};
+    try{board.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  board.addEventListener("pointermove",e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    moveGroup(drag.g,e.clientX-drag.lx,e.clientY-drag.ly); drag.lx=e.clientX; drag.ly=e.clientY;
+  });
+  const up=e=>{ if(!drag||e.pointerId!==drag.id) return; const g=drag.g; drag=null; g.forEach(x=>x.el.classList.remove("drag")); snap(g); };
+  board.addEventListener("pointerup",up); board.addEventListener("pointercancel",up);
+
+  // Hint: joins one missing pair of neighbours.
+  bar.children[0].onclick=()=>{
+    const left=pieces.filter(o=>!o.fin);
+    for(const a of left){ const b=left.find(b=>b.p===a.p&&b.g!==a.g&&Math.abs(a.r-b.r)+Math.abs(a.q-b.q)===1);
+      if(b){ moveGroup(b.g, a.x+(b.q-a.q)*P-b.x, a.y+(b.r-a.r)*P-b.y); snap(a.g); return; } }
+  };
+  bar.children[1].onclick=()=>{
+    const groups=[...new Set(pieces.filter(o=>!o.fin).map(o=>o.g))];
+    groups.forEach(g=>{ const b=groupBox(g); moveGroup(g, Math.random()*(W-(b.x1-b.x0))-b.x0, Math.random()*(H-(b.y1-b.y0))-b.y0); });
+  };
+}
+
 /* ---------- reward ---------- */
 function complete(i){
   S.done[i]=true; save(); renderHeader(); confetti(140);
   rewardView((()=>{if(leafletMap){leafletMap.remove();leafletMap=null;}const v=$("#view");v.innerHTML="";window.scrollTo({top:0});return v;})(),i,true);
 }
+function codePart(i){
+  const codes=D.code||[];
+  if(Array.isArray(D.codeReveal)){ const flat=codes.join(""); let from=0; for(let j=0;j<i;j++) from+=D.codeReveal[j]||0; return flat.slice(from,from+(D.codeReveal[i]||0)); }
+  const c=D.chapters[i]; return c.code!=null&&codes[c.code]?codes[c.code]:"";
+}
 function rewardView(view,i,fresh){
   const c=D.chapters[i]; const last=S.done.every(Boolean); const L=c.letters||[];
   const card=h(`<div class="card reward fade"><div class="big">${fresh?"🎉":"✅"}</div>
     <h2>${fresh?T("chapterDone"):c.title}</h2>
-    ${c.code!=null&&D.code&&D.code[c.code]?`<div style="color:var(--muted)">${T("codePart")}</div><div class="part">${D.code[c.code]}</div>`:`<div style="color:var(--muted)">${c.doneText||T("wellDone")}</div>`}
+    ${codePart(i)?`<div style="color:var(--muted)">${T("codePart")}</div><div class="part">${codePart(i)}</div>`:`<div style="color:var(--muted)">${c.doneText||T("wellDone")}</div>`}
     ${L.length?`<div style="color:var(--muted);margin-top:10px">${L.length>1?T("letters"):T("letter")}:</div>
     <div>${L.map(l=>`<span class="let">${l}</span>`).join("")}</div>`:""}
     <button class="btn">${last?T("toFinale"):T("backToChapters")}</button></div>`);
@@ -965,6 +1142,7 @@ function finalView(view){
   $(".back",t).onclick=()=>go("home"); view.append(t);
   if(!D.word && !S.final){ S.final=true; save(); renderHeader(); confetti(220); }
   if(S.final) return voucher(view);
+  if(D.finalGame==="wordle") return wordleView(view);
   const letters=[]; D.chapters.forEach(c=>letters.push(...(c.letters||[])));
   const card=h(`<div class="card fade" style="text-align:center"><div class="q">${T("anagramQ")}</div>
     <div class="slots"></div><div class="tiles"></div><div class="msg"></div>
@@ -986,6 +1164,72 @@ function finalView(view){
   $(".btn.ghost",card).onclick=()=>{picked=[];msg.textContent="";draw();};
   draw(); view.append(card);
 }
+/* ---------- final: wordle ---------- */
+function wordleView(view){
+  const W=[...D.word], L=W.length, TRIES=6;
+  const base=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
+  const target=W.map(base);
+  const card=h(`<div class="card fade" style="text-align:center">
+    <div class="q">${T("wordleQ",L)}</div>
+    
+    <div class="wd"></div><div class="msg"></div><div class="kb"></div></div>`);
+  const grid=$(".wd",card), msg=$(".msg",card), kb=$(".kb",card);
+  const rows=[]; for(let r=0;r<TRIES;r++){const row=h(`<div class="row"></div>`);for(let k=0;k<L;k++)row.append(h(`<div class="c"></div>`));grid.append(row);rows.push(row);}
+  if(!S.wordle) S.wordle={guesses:[]};
+  const st=S.wordle;
+  let cur=[]; const keyState={};
+  const KEYS=T("wordleKeys");
+  KEYS.forEach(line=>{const kr=h(`<div class="kr"></div>`);[...line].forEach(k=>{
+    const b=h(`<button class="${k==="↵"||k==="⌫"?"wide":""}">${k==="↵"?T("wordleGo"):k}</button>`);
+    b.dataset.k=k; b.onclick=()=>press(k); kr.append(b);}); kb.append(kr);});
+  function score(g){
+    const gb=g.map(base), res=Array(L).fill("x"), left={};
+    target.forEach((ch,k)=>{ if(gb[k]===ch) res[k]="g"; else left[ch]=(left[ch]||0)+1; });
+    gb.forEach((ch,k)=>{ if(res[k]!=="g"&&left[ch]){ res[k]="y"; left[ch]--; } });
+    return res;
+  }
+  function paint(r,g,res,anim){
+    [...rows[r].children].forEach((cell,k)=>{
+      const show=res[k]==="g"?W[k]:base(g[k]);
+      const set=()=>{cell.textContent=show;cell.className=`c ${res[k]}${anim?" flip":""}`;};
+      if(anim) setTimeout(set,k*180); else set();
+      const rank={x:1,y:2,g:3}, was=keyState[base(g[k])];
+      if(!was||rank[res[k]]>rank[was]) keyState[base(g[k])]=res[k];
+    });
+    const keys=()=>[...kb.querySelectorAll("button")].forEach(b=>{const s=keyState[base(b.dataset.k)];b.classList.remove("g","y","x");if(s&&b.dataset.k.length===1&&b.dataset.k!=="⌫"&&b.dataset.k!=="↵")b.classList.add(s);});
+    if(anim) setTimeout(keys,L*180); else keys();
+  }
+  function drawCur(){ const r=st.guesses.length; if(r>=TRIES) return; [...rows[r].children].forEach((cell,k)=>{cell.textContent=cur[k]||"";cell.className="c"+(cur[k]?" f":"");}); }
+  function hint(){
+    const n=st.guesses.length;
+    if(n===TRIES-1){ msg.className="msg"; msg.innerHTML=D.wordleHint?`<span style="color:var(--muted)">${T("wordleHintLbl")} ${D.wordleHint}</span>`:""; }
+  }
+  function press(k){
+    if(S.final||st.guesses.length>=TRIES) return;
+    if(k==="⌫"){cur.pop();drawCur();return;}
+    if(k==="↵"){
+      if(cur.length<L){const r=rows[st.guesses.length];r.classList.remove("shake");void r.offsetWidth;r.classList.add("shake");msg.className="msg bad";msg.textContent=T("wordleShort");return;}
+      const g=cur.slice(); cur=[]; const res=score(g); st.guesses.push(g); save();
+      paint(st.guesses.length-1,g,res,true); msg.textContent=""; msg.className="msg";
+      if(res.every(x=>x==="g")){
+        S.final=true; save();
+        setTimeout(()=>{msg.className="msg good";msg.textContent=`${D.word}! 🎉`;confetti(240);},L*180+200);
+        setTimeout(()=>{renderHeader();go("final");},L*180+2400);
+      } else if(st.guesses.length>=TRIES){
+        setTimeout(()=>{msg.className="msg";msg.innerHTML=`${T("wordleLost")}<br><button class="btn ghost" style="margin-top:8px">${T("wordleAgain")}</button>`;
+          $("button",msg).onclick=()=>{S.wordle={guesses:[]};save();go("final");};},L*180+200);
+      } else setTimeout(hint,L*180+100);
+      return;
+    }
+    if(cur.length<L){cur.push(k);drawCur();}
+  }
+  st.guesses.forEach((g,r)=>paint(r,g,score(g),false));
+  hint(); drawCur();
+  const onKey=e=>{ if(!document.body.contains(card)){removeEventListener("keydown",onKey);return;}
+    if(e.key==="Enter")press("↵"); else if(e.key==="Backspace")press("⌫"); else if(/^\p{L}$/u.test(e.key)){const b=base(e.key);if(/^[A-Z]$/.test(b))press(b);} };
+  addEventListener("keydown",onKey);
+  view.append(card);
+}
 function voucher(view){
   const R=D.reward||{}, codes=D.code||[];
   const showCode=R.showCode!==false && codes.length>0;
@@ -993,12 +1237,12 @@ function voucher(view){
   const v=h(`<div class="fade"><div class="voucher"><div style="font-size:54px">${R.icon||"🎁"}</div>
     ${R.label?`<div style="opacity:.9;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700">${R.label}</div>`:""}
     <h2>${R.title||""}</h2>
-    ${showCode?`<div class="full">${full}</div>
+    ${showCode?`<div class="full">${full}</div><div class="tap"></div>
     <button class="btn" style="background:#fff;color:var(--ink);box-shadow:none;margin-top:6px">${T("copy")}</button>`:""}</div>
     ${R.message?`<div class="card how" style="margin-top:14px">${R.message}</div>`:""}</div>`);
   const b=$(".voucher .btn",v);
   if(b) b.onclick=async()=>{try{await navigator.clipboard.writeText(full);b.textContent=T("copied");}catch(e){b.textContent=T("copyFail");}};
-  view.append(v);
+  view.append(v); applyBlur();
 }
 
 /* ---------- confetti ---------- */
